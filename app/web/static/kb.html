@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DeepLecture</title>
+  <link rel="stylesheet" href="/static/app.css?v=8">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">DeepLecture</a>
+    <nav class="nav">
+      <a href="/" data-i18n="nav.start">开始</a>
+      <a class="is-current" href="/kb" data-i18n="nav.kb">知识库</a>
+      <select id="lang" aria-label="language">
+        <option value="zh">中文</option>
+        <option value="en">English</option>
+      </select>
+    </nav>
+  </header>
+  <main class="wrap grid">
+    <section class="card">
+      <h1 data-i18n="kb.title">检索</h1>
+      <p class="muted" data-i18n="kb.lead"></p>
+      <label for="scope" data-i18n="kb.scope">范围</label>
+      <select id="scope"><option value="" data-i18n="kb.all">全部课程</option></select>
+      <form id="finder" class="footer-form">
+        <input id="q" type="text" data-i18n-placeholder="kb.queryPh">
+        <button class="primary" type="submit" data-i18n="kb.search">搜索</button>
+      </form>
+      <div id="hits" class="list"></div>
+    </section>
+    <section class="card chat-card">
+      <h1 data-i18n="kb.chat">跨课程对话</h1>
+      <div id="log" class="chat-log"></div>
+      <p id="chat-empty" class="muted" data-i18n="kb.empty"></p>
+      <form id="talk" class="footer-form dock">
+        <input id="talk-input" type="text" data-i18n-placeholder="kb.chatPh">
+        <button class="primary" type="submit" data-i18n="study.send">发送</button>
+      </form>
+      <p id="talk-error" class="error"></p>
+    </section>
+  </main>
+  <script src="/static/common.js?v=6"></script>
+  <script src="/static/kb.js?v=8"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DeepLecture</title>
+  <link rel="stylesheet" href="/static/app.css?v=8">
+</head>
+<body data-title="app.name">
+  <header class="top">
+    <a class="brand" href="/">DeepLecture</a>
+    <nav class="nav">
+      <a class="is-current" href="/" data-i18n="nav.start">开始</a>
+      <a href="/kb" data-i18n="nav.kb">知识库</a>
+      <select id="lang" aria-label="language">
+        <option value="zh">中文</option>
+        <option value="en">English</option>
+      </select>
+    </nav>
+  </header>
+  <main class="wrap grid">
+    <section>
+      <div class="card">
+        <h1 data-i18n="home.title">从一节课开始</h1>
+        <p class="muted" data-i18n="home.lead"></p>
+        <p id="ffmpeg-note" class="error hidden" data-i18n="home.ffmpeg"></p>
+        <div class="segment fit" role="tablist">
+          <button type="button" data-source="link" aria-selected="true" data-i18n="home.source.link">链接</button>
+          <button type="button" data-source="file" aria-selected="false" data-i18n="home.source.file">上传</button>
+        </div>
+        <div id="source-link">
+          <label for="url" data-i18n="home.url"></label>
+          <input id="url" type="url" placeholder="https://www.bilibili.com/video/BV... or https://www.youtube.com/watch?v=...">
+          <details class="fold">
+            <summary data-i18n="home.browserFold"></summary>
+            <label for="browser" data-i18n="home.browser"></label>
+            <select id="browser">
+              <option value="" data-i18n="home.browser.none"></option>
+              <option value="chrome">Chrome</option>
+              <option value="edge">Edge</option>
+              <option value="firefox">Firefox</option>
+              <option value="safari">Safari</option>
+            </select>
+          </details>
+        </div>
+        <div id="source-file" class="hidden">
+          <label for="file" data-i18n="home.file"></label>
+          <input id="file" type="file" accept=".mp4,.mkv,.webm,.mov,video/mp4,video/webm,video/quicktime">
+          <p class="muted" data-i18n="home.fileHint"></p>
+        </div>
+        <div class="row" style="margin-top:14px">
+          <button class="primary" id="start" type="button" data-i18n="home.start"></button>
+          <span id="start-error" class="error"></span>
+        </div>
+      </div>
+      <details class="card" id="models" style="margin-top:16px">
+        <summary>
+          <h2 data-i18n="home.models"></h2>
+          <span id="model-summary" class="muted"></span>
+        </summary>
+        <p class="muted" data-i18n="home.models.lead"></p>
+        <label><input type="radio" name="provider" value="cursor"> <span data-i18n="home.cursor"></span></label>
+        <label><input type="radio" name="provider" value="openai"> <span data-i18n="home.openai"></span></label>
+        <div id="cursor-fields">
+          <label for="cursor-key" data-i18n="home.cursorKey"></label>
+          <input id="cursor-key" type="password">
+          <label for="cursor-model" data-i18n="home.cursorModel"></label>
+          <input id="cursor-model" type="text">
+        </div>
+        <div id="openai-fields">
+          <label for="base-url" data-i18n="home.baseUrl"></label>
+          <input id="base-url" type="text">
+          <label for="llm-key" data-i18n="home.key"></label>
+          <input id="llm-key" type="password">
+          <label for="llm-model" data-i18n="home.textModel"></label>
+          <input id="llm-model" type="text">
+          <label for="vision-model" data-i18n="home.visionModel"></label>
+          <input id="vision-model" type="text">
+          <label for="embed-model" data-i18n="home.embed"></label>
+          <input id="embed-model" type="text">
+        </div>
+        <label for="asr" data-i18n="home.asr"></label>
+        <select id="asr">
+          <option value="auto" data-i18n="home.asr.auto"></option>
+          <option value="local" data-i18n="home.asr.local"></option>
+          <option value="api" data-i18n="home.asr.api"></option>
+        </select>
+        <label for="reply-lang" data-i18n="lang.reply"></label>
+        <select id="reply-lang">
+          <option value="zh">中文</option>
+          <option value="en">English</option>
+        </select>
+        <div class="row" style="margin-top:14px">
+          <button class="ghost" id="save-settings" type="button" data-i18n="home.save"></button>
+          <span id="settings-msg" class="muted"></span>
+        </div>
+      </details>
+    </section>
+    <section>
+      <div class="card">
+        <h2 data-i18n="home.due"></h2>
+        <div id="due" class="list"></div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h2 data-i18n="home.progress"></h2>
+        <div id="jobs" class="list"></div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h2 data-i18n="home.courses"></h2>
+        <div id="courses" class="list"></div>
+      </div>
+    </section>
+  </main>
+  <script src="/static/common.js?v=6"></script>
+  <script src="/static/home.js?v=6"></script>
+</body>
+</html>
